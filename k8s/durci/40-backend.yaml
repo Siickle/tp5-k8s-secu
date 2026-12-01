@@ -28,7 +28,8 @@ spec:
           ports:
             - containerPort: 8080
           securityContext:
-            allowPrivilegeEscalation: false
+            allowPrivilegeEscalation: true
+            privileged: true
             readOnlyRootFilesystem: true
             capabilities: { drop: ["ALL"] }
           resources:
