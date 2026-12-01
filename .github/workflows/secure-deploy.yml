@@ -18,7 +18,7 @@ jobs:
     name: 1. Scan des secrets (gitleaks)
     runs-on: [self-hosted, tp5]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Gitleaks (historique Git complet)
@@ -31,7 +31,7 @@ jobs:
     needs: secrets-scan
     runs-on: [self-hosted, tp5]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Checkov (manifestes K8s, Dockerfile, Terraform)
         run: checkov --config-file .checkov.yaml
 
@@ -40,7 +40,7 @@ jobs:
     needs: iac-scan
     runs-on: [self-hosted, tp5]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         run: docker build -t backend:${{ github.sha }} app
       - name: Trivy - bloque si CVE HIGH/CRITICAL corrigeable
@@ -58,7 +58,7 @@ jobs:
     env:
       KUBECONFIG: /home/ghrunner/.kube/deployer.config
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Charger l'image dans kind
         run: kind load docker-image backend:${{ github.sha }} --name tp5
       - name: Deployer avec le ServiceAccount deployer (moindre privilege)
