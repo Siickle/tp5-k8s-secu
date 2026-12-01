@@ -1,0 +1,44 @@
+=== Actions de system:serviceaccount:app:deployer (hors lectures en continu 'watch') ===
+2026-12-01T09:07:40  get     -/                         -    200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:07:40  create  selfsubjectaccessreviews/  -    201  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:07:40  list    secrets/                   app  403  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:08  create  selfsubjectreviews/        -    201  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:08  get     -/                         -    200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:08  get     -/                         -    200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:08  get     -/                         -    200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:08  get     deployments/database       app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:08  get     services/database          app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:09  get     deployments/backend        app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:09  patch   deployments/backend        app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:09  get     services/backend           app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:11:09  get     deployments/backend        app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:22:04  create  selfsubjectreviews/        -    201  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:22:04  get     -/                         -    200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:22:04  get     deployments/database       app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:22:04  get     services/database          app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:22:04  get     deployments/backend        app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:22:04  get     services/backend           app  200  172.18.0.1  kubectl/v1.37.3
+2026-12-01T09:22:04  get     deployments/backend        app  200  172.18.0.1  kubectl/v1.37.3
+
+=== Tentatives REFUSEES (HTTP 403) de system:serviceaccount:app:deployer ===
+2026-12-01T09:07:40  list  secrets  app  Forbidden
+
+=== Detail complet d'un evenement de deploiement (patch) ===
+{
+  "auditID": "465720e4-2db8-4ba6-a3d5-dd42a5340d51",
+  "requestReceivedTimestamp": "2026-12-01T09:11:09.055033Z",
+  "user": "system:serviceaccount:app:deployer",
+  "verb": "patch",
+  "objectRef": {
+    "resource": "deployments",
+    "namespace": "app",
+    "name": "backend",
+    "apiGroup": "apps",
+    "apiVersion": "v1"
+  },
+  "sourceIPs": [
+    "172.18.0.1"
+  ],
+  "userAgent": "kubectl/v1.37.3 (linux/amd64) kubernetes/f81a9c5",
+  "code": 200
+}
