@@ -1,0 +1,69 @@
+name: secure-deploy
+
+# Jamais de declenchement sur pull_request : runner auto-heberge + repo public
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-tp5
+  cancel-in-progress: false
+
+jobs:
+  secrets-scan:
+    name: 1. Scan des secrets (gitleaks)
+    runs-on: [self-hosted, tp5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks (historique Git complet)
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest \
+            git /repo --config /repo/.gitleaks.toml --redact --verbose --exit-code 1
+
+  iac-scan:
+    name: 2. Analyse IaC (Checkov)
+    needs: secrets-scan
+    runs-on: [self-hosted, tp5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkov (manifestes K8s, Dockerfile, Terraform)
+        run: checkov --config-file .checkov.yaml
+
+  image-scan:
+    name: 3. Build + scan image (Trivy)
+    needs: iac-scan
+    runs-on: [self-hosted, tp5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -t backend:${{ github.sha }} app
+      - name: Trivy - bloque si CVE HIGH/CRITICAL corrigeable
+        run: |
+          trivy image --exit-code 1 --ignore-unfixed \
+            --severity HIGH,CRITICAL \
+            --image-config-scanners misconfig,secret \
+            backend:${{ github.sha }}
+
+  deploy:
+    name: 4. Deploiement (approbation requise)
+    needs: image-scan
+    runs-on: [self-hosted, tp5]
+    environment: production
+    env:
+      KUBECONFIG: /home/ghrunner/.kube/deployer.config
+    steps:
+      - uses: actions/checkout@v4
+      - name: Charger l'image dans kind
+        run: kind load docker-image backend:${{ github.sha }} --name tp5
+      - name: Deployer avec le ServiceAccount deployer (moindre privilege)
+        run: |
+          sed "s|image: backend:v2|image: backend:${{ github.sha }}|" k8s/durci/40-backend.yaml > /tmp/40-backend.yaml
+          kubectl auth whoami
+          kubectl apply -f k8s/durci/30-database.yaml -f /tmp/40-backend.yaml
+          kubectl -n app rollout status deploy/backend --timeout=180s

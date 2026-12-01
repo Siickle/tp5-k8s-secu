@@ -1,0 +1,30 @@
+================ COMPARATIF AVANT / APRES ================
+--- Trivy (HIGH+CRITICAL) ---
+AVANT backend:v1 : 2940 vulns
+APRES backend:v2 : 0 vulns
+
+--- Checkov AVANT ---
+terraform scan results:	Passed checks: 13, Failed checks: 22, Skipped checks: 0
+kubernetes scan results:	Passed checks: 142, Failed checks: 38, Skipped checks: 0
+dockerfile scan results:	Passed checks: 28, Failed checks: 2, Skipped checks: 0
+secrets scan results:	Passed checks: 0, Failed checks: 1, Skipped checks: 0
+
+--- Checkov APRES ---
+terraform scan results:	Passed checks: 40, Failed checks: 10, Skipped checks: 0
+dockerfile scan results:	Passed checks: 48, Failed checks: 0, Skipped checks: 0
+kubernetes scan results:	Passed checks: 189, Failed checks: 4, Skipped checks: 0
+
+--- Echecs Checkov restants (APRES) ---
+      2 Check: CKV_K8S_43: "Image should use digest"
+      1 Check: CKV_K8S_40: "Containers should run as a high UID to avoid host conflict"
+      1 Check: CKV_K8S_15: "Image Pull Policy should be Always"
+      1 Check: CKV_AWS_353: "Ensure that RDS instances have performance insights enabled"
+      1 Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+      1 Check: CKV_AWS_157: "Ensure that RDS instances have Multi-AZ enabled"
+      1 Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+      1 Check: CKV_AWS_118: "Ensure that enhanced monitoring is enabled for Amazon RDS instances"
+      1 Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
+      1 Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+      1 Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+      1 Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+      1 Check: CKV2_AWS_30: "Ensure Postgres RDS as aws_db_instance has Query Logging enabled"

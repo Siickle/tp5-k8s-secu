@@ -1,0 +1,26 @@
+directory:
+  - k8s/durci
+  - app
+  - terraform
+framework:
+  - kubernetes
+  - dockerfile
+  - terraform
+  - secrets
+compact: true
+quiet: true
+# Risques residuels ACCEPTES et justifies dans la note de synthese
+skip-check:
+  - CKV_K8S_43    # digest d'image : image locale kind, pas de registre
+  - CKV_K8S_15    # pullPolicy Always : impossible avec une image chargee via kind load
+  - CKV_K8S_40    # UID eleve : postgres alpine impose l'UID 70
+  - CKV_AWS_353   # Performance Insights : cout, hors perimetre lab
+  - CKV_AWS_157   # Multi-AZ : cout, hors perimetre lab
+  - CKV_AWS_144   # Replication S3 cross-region : cout
+  - CKV_AWS_118   # Enhanced monitoring RDS : cout
+  - CKV_AWS_18    # Access logging S3 : necessite un 2e bucket
+  - CKV2_AWS_62   # Notifications S3 : non requis
+  - CKV2_AWS_61   # Lifecycle S3 : non requis en lab
+  - CKV2_AWS_64   # Politique KMS explicite : politique par defaut du compte
+  - CKV2_AWS_5    # SG non attache : pas d'instance EC2 dans ce lab
+  - CKV2_AWS_30   # Query logging Postgres : necessite un parameter group

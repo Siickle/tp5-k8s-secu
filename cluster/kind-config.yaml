@@ -1,0 +1,53 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: tp5
+networking:
+  disableDefaultCNI: true
+  podSubnet: 192.168.0.0/16
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        apiVersion: kubeadm.k8s.io/v1beta4
+        kind: ClusterConfiguration
+        apiServer:
+          extraArgs:
+            - name: audit-policy-file
+              value: /etc/kubernetes/policies/audit-policy.yaml
+            - name: audit-log-path
+              value: /var/log/kubernetes/audit/audit.log
+            - name: audit-log-maxage
+              value: "7"
+            - name: audit-log-maxbackup
+              value: "3"
+            - name: audit-log-maxsize
+              value: "50"
+            - name: encryption-provider-config
+              value: /etc/kubernetes/enc/encryption-config.yaml
+          extraVolumes:
+            - name: audit-policies
+              hostPath: /etc/kubernetes/policies
+              mountPath: /etc/kubernetes/policies
+              readOnly: true
+              pathType: DirectoryOrCreate
+            - name: audit-logs
+              hostPath: /var/log/kubernetes/audit
+              mountPath: /var/log/kubernetes/audit
+              readOnly: false
+              pathType: DirectoryOrCreate
+            - name: enc
+              hostPath: /etc/kubernetes/enc
+              mountPath: /etc/kubernetes/enc
+              readOnly: true
+              pathType: DirectoryOrCreate
+    extraMounts:
+      - hostPath: /root/tp5/cluster/audit-policy.yaml
+        containerPath: /etc/kubernetes/policies/audit-policy.yaml
+        readOnly: true
+      - hostPath: /root/tp5/cluster/encryption-config.yaml
+        containerPath: /etc/kubernetes/enc/encryption-config.yaml
+        readOnly: true
+      - hostPath: /root/tp5/audit-logs
+        containerPath: /var/log/kubernetes/audit
+  - role: worker
+  - role: worker

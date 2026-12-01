@@ -1,0 +1,5 @@
+# Cle de chiffrement etcd : ne JAMAIS commiter
+cluster/encryption-config.yaml
+# Journaux d'audit (volumineux, contiennent des donnees du cluster)
+audit-logs/
+__pycache__/

@@ -1,0 +1,45 @@
+provider "aws" {
+  region = "eu-west-3"
+}
+
+resource "aws_s3_bucket" "logs" {
+  bucket = "tp5-app-logs"
+}
+
+resource "aws_security_group" "app" {
+  name        = "tp5-app-sg"
+  description = "SG application"
+
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 5432
+    to_port     = 5432
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_db_instance" "db" {
+  identifier          = "tp5-db"
+  engine              = "postgres"
+  instance_class      = "db.t3.micro"
+  allocated_storage   = 20
+  username            = "app"
+  password            = "SuperSecret123"
+  publicly_accessible = true
+  storage_encrypted   = false
+  skip_final_snapshot = true
+}

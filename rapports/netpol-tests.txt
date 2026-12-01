@@ -1,0 +1,18 @@
+=== CNI : pods Calico (support NetworkPolicy) ===
+calico-node-7fwb9   1/1   Running   0     16m
+calico-node-fbgvh   1/1   Running   0     16m
+calico-node-xpm76   1/1   Running   0     16m
+
+=== AVANT NetworkPolicy ===
+intrus -> database:5432 : CONNECTE
+intrus -> database:5432 : CONNECTE
+
+=== Application des NetworkPolicies ===
+networkpolicy.networking.k8s.io/default-deny-all created
+networkpolicy.networking.k8s.io/allow-dns-egress created
+networkpolicy.networking.k8s.io/backend-egress-to-db created
+networkpolicy.networking.k8s.io/db-ingress-from-backend created
+
+=== APRES NetworkPolicy ===
+intrus -> database:5432 : BLOQUE
+backend -> database : {"db":"ok","version":"PostgreSQL 17.12 o

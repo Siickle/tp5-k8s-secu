@@ -1,0 +1,12 @@
+=== Tests RBAC pour system:serviceaccount:app:deployer ===
+create deployments -n app        -> yes
+patch deployments -n app         -> yes
+get pods -n app                  -> yes
+delete deployments -n app        -> no
+get secrets -n app               -> no
+create pods/exec -n app          -> no
+create rolebindings -n app       -> no
+get pods -n default              -> no
+get pods -n kube-system          -> no
+list nodes                       -> no
+create clusterrolebindings       -> no

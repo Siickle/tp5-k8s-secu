@@ -1,0 +1,14 @@
+=== Activation PSS restricted sur le namespace app ===
+Warning: existing pods in namespace "app" violate the new PodSecurity enforce level "restricted:latest"
+Warning: backend-c5c64566b-p2pv9 (and 1 other pod): allowPrivilegeEscalation != false, unrestricted capabilities, runAsNonRoot != true, seccompProfile
+namespace/app labeled
+
+=== Tentative pod privilegie ===
+Error from server (Forbidden): error when creating "pod-privilegie.yaml": pods "pod-privilegie" is forbidden: violates PodSecurity "restricted:latest": privileged (container "c" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container "c" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "c" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "c" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "c" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+
+=== Tentative pod root ===
+Error from server (Forbidden): error when creating "pod-root.yaml": pods "pod-root" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "c" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "c" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "c" must set securityContext.runAsNonRoot=true), runAsUser=0 (container "c" must not set runAsUser=0), seccompProfile (pod or container "c" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+
+=== Pods dans app (aucun pod de test ne doit exister) ===
+backend-c5c64566b-p2pv9    1/1   Running   0     6m1s
+database-f5b9675d7-d2skb   1/1   Running   0     6m1s

@@ -1,0 +1,6 @@
+title = "TP5 - config gitleaks"
+[extend]
+useDefault = true
+[allowlist]
+description = "Fichiers 'avant' volontairement vulnerables, conserves comme preuves du TP"
+paths = ['''^k8s/avant/''', '''^terraform/main\.tf\.avant$''', '''^rapports/''']
